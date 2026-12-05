@@ -65,6 +65,17 @@ function sectionLabel(section: Exclude<PublicDocumentSection, null>): string {
   return "На главную";
 }
 
+function absolutePublicHttpsImageUrl(imageUrl: string | null | undefined) {
+  if (!imageUrl) return undefined;
+
+  try {
+    const url = new URL(imageUrl, PUBLIC_SITE_ORIGIN);
+    return url.protocol === "https:" ? url.toString() : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function generateMetadata({
   params,
 }: PublicDocumentPageProps): Promise<Metadata> {
@@ -92,9 +103,31 @@ export async function generateMetadata({
   }
 
   const path = publicDocumentPath(slug, documentSection);
+  const cover = await fetchPublishedDocumentCover(document.id);
+  const imageUrl = absolutePublicHttpsImageUrl(cover?.image_url);
+  const description = document.preview ?? undefined;
+
   return {
     title: document.title,
-    description: document.preview ?? undefined,
+    description,
+    openGraph: {
+      type: "article",
+      locale: "ru_RU",
+      url: new URL(path, PUBLIC_SITE_ORIGIN).toString(),
+      siteName: "SLINKOV MEDIA",
+      title: document.title,
+      description,
+      ...(imageUrl
+        ? {
+            images: [
+              {
+                url: imageUrl,
+                alt: cover?.alt || document.title,
+              },
+            ],
+          }
+        : {}),
+    },
     alternates: { canonical: new URL(path, PUBLIC_SITE_ORIGIN).toString() },
   };
 }

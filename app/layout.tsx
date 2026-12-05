@@ -19,6 +19,10 @@ export const metadata: Metadata = {
   description:
     "Дмитрий Слиньков — писатель, консультант по ИИ, автор проектов на стыке технологий и человеческих историй.",
   applicationName: "SLINKOV MEDIA",
+  openGraph: {
+    siteName: "SLINKOV MEDIA",
+    type: "website",
+  },
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
