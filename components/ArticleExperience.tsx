@@ -51,7 +51,7 @@ function youtubeEmbedUrl(url: string) {
     if (!id && parsed.pathname.includes("/shorts/")) id = parsed.pathname.split("/shorts/")[1]?.split("/")[0] ?? null;
     if (!id && parsed.pathname.includes("/embed/")) id = parsed.pathname.split("/embed/")[1]?.split("/")[0] ?? null;
     if (!id || !/^[\w-]{11}$/.test(id)) return null;
-    return { id, embed: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`, vertical: parsed.pathname.includes("/shorts/") };
+    return { id, embed: `https://www.youtube-nocookie.com/embed/${id}`, vertical: parsed.pathname.includes("/shorts/") };
   } catch { return null; }
 }
 
@@ -499,19 +499,15 @@ export function ArticleExperience({
         <article className="public-article">
           {breadcrumb}
           {cover}
+          {trailer ? (
+            <section className={`public-trailer${trailer.vertical ? " is-vertical" : ""}`} aria-label="Буктрейлер">
+              <h2 className="public-media-kicker">Буктрейлер</h2>
+              <iframe title={`Буктрейлер: ${title}`} src={trailer.embed} allow="encrypted-media; picture-in-picture; web-share" allowFullScreen />
+            </section>
+          ) : null}
           <h1 className="public-article-title">{title}</h1>
           {preview ? <p className="public-article-preview">{preview}</p> : null}
 
-          {trailer ? (
-            <section className={`public-trailer${trailer.vertical ? " is-vertical" : ""}`}>
-              {videoOpen ? <iframe title={`Трейлер: ${title}`} src={trailer.embed} allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share" allowFullScreen /> : (
-                <button type="button" className="public-trailer-poster" onClick={() => setVideoOpen(true)} aria-label="Воспроизвести трейлер">
-                  {trailerPosterUrl ? <img src={trailerPosterUrl} alt="Постер трейлера" /> : <span className="public-trailer-poster-empty" />}
-                  <span className="public-trailer-play">▶</span>
-                </button>
-              )}
-            </section>
-          ) : null}
 
           {showToolbar ? (
             <div
@@ -619,6 +615,7 @@ export function ArticleExperience({
             className="public-article-content markdown-content"
             components={markdownComponents}
             typographyLocale={lang === "ru" ? "ru" : undefined}
+            preserveEditorialFormatting
           />
           {authorAudioUrl ? <PublicAudioPlayer src={authorAudioUrl} title={title} /> : null}
           {originalMusicUrl || yandexMusicUrl || spotifyUrl ? (

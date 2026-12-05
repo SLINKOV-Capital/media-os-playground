@@ -3661,9 +3661,12 @@ h1.page-title-static {
 .book-preview-download { display: block; margin: 14px auto 0; padding: 10px 16px; border: 1px solid #5f574d; border-radius: 999px; background: transparent; cursor: pointer; }
 .book-preview-download:disabled { opacity: .5; cursor: default; }
 
-.public-trailer { position: relative; margin: 0 0 28px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #121212; }
-.public-trailer.is-vertical { width: min(100%, 390px); margin-inline: auto; aspect-ratio: 9 / 16; }
-.public-trailer iframe, .public-trailer-poster { display: block; width: 100%; height: 100%; border: 0; }
+.public-trailer { position: relative; margin: 0 0 28px; overflow: hidden; }
+.public-trailer .public-media-kicker { margin-bottom: 10px; }
+.public-trailer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #121212; }
+.public-trailer.is-vertical { width: min(100%, 390px); margin-inline: auto; }
+.public-trailer.is-vertical iframe { aspect-ratio: 9 / 16; }
+.public-trailer-poster { display: block; width: 100%; height: 100%; border: 0; }
 .public-trailer-poster { position: relative; padding: 0; cursor: pointer; background: linear-gradient(140deg, #272622, #090909); }
 .public-trailer-poster img { width: 100%; height: 100%; object-fit: cover; }
 .public-trailer-poster-empty { position: absolute; inset: 0; background: radial-gradient(ellipse at center, #45413b, #111 68%); }

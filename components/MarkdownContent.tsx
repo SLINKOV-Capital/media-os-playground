@@ -7,12 +7,14 @@ import remarkGfm from "remark-gfm";
 import remarkDirective from "remark-directive";
 import { remarkNumberedListDirectives } from "@/lib/remarkNumberedListDirectives";
 import { remarkTermDirectives } from "@/lib/remarkTermDirectives";
+import { normalizeScreenplayDialogue, remarkPreserveLineBreaks } from "@/lib/remarkPreserveLineBreaks";
 
 type MarkdownContentProps = {
   content: string;
   className?: string;
   components?: Components;
   typographyLocale?: "ru";
+  preserveEditorialFormatting?: boolean;
 };
 
 const baseRemarkPlugins = [
@@ -26,6 +28,12 @@ const russianRemarkPlugins = [
   remarkDirective,
   remarkNumberedListDirectives,
   remarkTermDirectives,
+  remarkRussianTypography,
+];
+const editorialRemarkPlugins = [...baseRemarkPlugins, remarkPreserveLineBreaks];
+const russianEditorialRemarkPlugins = [
+  ...baseRemarkPlugins,
+  remarkPreserveLineBreaks,
   remarkRussianTypography,
 ];
 
@@ -71,20 +79,27 @@ export function MarkdownContent({
   className,
   components,
   typographyLocale,
+  preserveEditorialFormatting = false,
 }: MarkdownContentProps) {
   if (!content.trim()) {
     return null;
   }
 
+  const remarkPlugins = preserveEditorialFormatting
+    ? typographyLocale === "ru"
+      ? russianEditorialRemarkPlugins
+      : editorialRemarkPlugins
+    : typographyLocale === "ru"
+      ? russianRemarkPlugins
+      : baseRemarkPlugins;
+
   return (
     <div className={className ?? "markdown-content"}>
       <Markdown
-        remarkPlugins={
-          typographyLocale === "ru" ? russianRemarkPlugins : baseRemarkPlugins
-        }
+        remarkPlugins={remarkPlugins}
         components={{ ...baseComponents, ...components }}
       >
-        {content}
+        {preserveEditorialFormatting ? normalizeScreenplayDialogue(content) : content}
       </Markdown>
     </div>
   );
