@@ -68,11 +68,13 @@ export function normalizeScreenplayDialogue(markdown: string) {
         continue;
       }
 
-      const following = lines[index + 1];
+      let nextIndex = index + 1;
+      while (nextIndex < lines.length && !lines[nextIndex].trim()) nextIndex += 1;
+      const following = lines[nextIndex];
       const reply = following?.match(/^[ \t]*[—–-][ \t]*(.*)$/u);
       if (reply) {
         result.push(`— ${inline[1].trim()}: ${reply[1]}`);
-        index += 1;
+        index = nextIndex;
         continue;
       }
     }

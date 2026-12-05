@@ -20,6 +20,7 @@ test("speaker labels become dash-led paragraphs with or without colon spacing", 
   assert.equal(normalizeScreenplayDialogue("Лёша:— Где ты?"), "— Лёша: Где ты?");
   assert.equal(normalizeScreenplayDialogue("Лёша: — Где ты?"), "— Лёша: Где ты?");
   assert.equal(normalizeScreenplayDialogue("Плюгавый:\n— Я здесь."), "— Плюгавый: Я здесь.");
+  assert.equal(normalizeScreenplayDialogue("Муж:\n\n— Я приехал."), "— Муж: Я приехал.");
 });
 
 test("narrative attribution is left intact", () => {
